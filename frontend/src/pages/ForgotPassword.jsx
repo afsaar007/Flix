@@ -24,8 +24,9 @@ const ForgotPassword = () => {
     try {
       const res = await axios.post(
         `${import.meta.env.VITE_API_BASE_URL}/api/auth/user/forgot-password`,
-        formData
-      )
+        formData,
+      { withCredentials:true }
+    )
 
       alert(res.data.message)
       navigate('/')

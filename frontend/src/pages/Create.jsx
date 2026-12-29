@@ -30,11 +30,9 @@ const Create = () => {
       formData.append('caption', caption)
 
       const result = await axios.post(
-        'http://localhost:3020/api/media/user/createVideo',
+        `${import.meta.env.VITE_API_BASE_URL}/api/media/user/createVideo`,
         formData,
-        {
-          withCredentials: true
-        }
+        { withCredentials: true }
       )
 
       console.log('Upload response:', result.data)

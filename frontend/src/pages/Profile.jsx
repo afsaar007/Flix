@@ -13,18 +13,20 @@ const Profile = () => {
             {name:'Saved',to:'/'}
         ]
 
-        const handleLogout = async ()=>{
-            try{
-                const res = await axios.post('http://localhost:3020/api/auth/user/logoutUser')
-                console.log(res.data.message)
+        const handleLogout = async () => {
+        try {
+             const res = await axios.post(
+             `${import.meta.env.VITE_API_BASE_URL}/api/auth/user/logoutUser`,
+                 {},
+              { withCredentials: true }
+          );
 
-                navigate('/')
-            }catch(err){
-                console.log("logOut failed",err)
-            }
-        }
-
-
+             console.log(res.data.message);
+              navigate("/");
+              } catch (err) {
+             console.log("Logout failed", err);
+         }
+        };
   return (
     <div className="min-h-screen text-white bg-black">
 

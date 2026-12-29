@@ -23,7 +23,9 @@ const Homes = () => {
       try {
 
         const [res] = await Promise.all([
-            axios.get('http://localhost:3020/api/media'),
+            axios.get (`${import.meta.env.VITE_API_BASE_URL}/api/media`,
+              { withCredentials:true}
+            ),
             new Promise((resolve)=> setTimeout(resolve,3000))
         ])
           
