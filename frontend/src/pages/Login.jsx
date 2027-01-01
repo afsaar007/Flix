@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import {Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import SplashScreen from './SplashScreen'
 
 const Login = () => {
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate();
   const [isLogin, setIsLogin] = useState(true);
 
@@ -15,33 +17,49 @@ const Login = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+ 
+
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const endpoint = isLogin
-        ? "/api/auth/user/loginUser"
-        : "/api/auth/user/register";
+  e.preventDefault();
 
-      const payload = isLogin
-        ? {
-            email: formData.email,
-            password: formData.password,
-          }
-        : formData;
+  try {
+    setLoading(true);
 
-      const res = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL}${endpoint}`,
-        payload,
-        { withCredentials: true },
-      );
-      console.log(res.data);
+    const endpoint = isLogin
+      ? "/api/auth/user/loginUser"
+      : "/api/auth/user/register";
+
+    const payload = isLogin
+      ? {
+          email: formData.email,
+          password: formData.password,
+        }
+      : formData;
+
+    const res = await axios.post(
+      `${import.meta.env.VITE_API_BASE_URL}${endpoint}`,
+      payload,
+      { withCredentials: true }
+    );
+
+    console.log(res.data);
+
+    setTimeout(() => {
       navigate("/Home");
-    } catch (err) {
-      console.log(err.response?.data || err.message);
-    }
-  };
+    }, 3000);
 
+  } catch (err) {
+    console.log(err.response?.data || err.message);
+    setLoading(false);
+  }
+};
+
+
+if (loading) {
+  return <SplashScreen />
+}
   return (
+    
     <div className="min-h-screen bg-gray-800 flex justify-center items-center">
       <div className="max-w-md w-full rounded-2xl p-6 bg-white shadow-lg backdrop-blur-2xl">
         <div className="flex bg-slate-200 p-1.5 rounded-full shadow-inner ">

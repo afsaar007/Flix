@@ -48,11 +48,11 @@ const Profile = () => {
 
 
             <nav className='mt-6 flex flex-col gap-6 text-xl p-4 '>
-                {ProfileNavLinks.map((item)=>(
-                    <Link className=" hover:text-blue-500 hover:-translate-y-0.5 transition-all duration-300"> {item.name}</Link>
+                {ProfileNavLinks.map((item,id)=>(
+                    <Link key={id} className=" hover:text-blue-500 hover:-translate-y-0.5 transition-all duration-300"> {item.name}</Link>
                 ))}
             </nav>
-            <div className='mt-auto'>
+            <div className='translate-y-20 w-full'>
                 <button onClick={handleLogout} className='hover:bg-white/20 p-2 w-full text-xl text-red-500'>
                     Logout
                 </button>
